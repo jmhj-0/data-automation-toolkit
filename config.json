@@ -1,0 +1,20 @@
+{
+  "DiskThresholdGB": 10,
+  "BackupPaths": [
+    "C:\\Users\\$env:USERNAME\\Documents",
+    "C:\\Users\\$env:USERNAME\\Pictures"
+  ],
+  "LogLevel": "Information",
+  "ScanType": "Quick",
+  "OfficeVersion": "16.0",
+  "DelayMinutes": 10,
+  "TaskName": "SetOutlookFontOnLogon",
+  "FontName": "Arial",
+  "FontSize": 12,
+  "FontColor": 0,
+  "PingTarget": "8.8.8.8",
+  "PingCount": 4,
+  "OutputFolder": "Outputs",
+  "OutputFileFormat": "{ScriptName}_{DateTime}.txt",
+  "TaskNameTemplate": "{ScriptName}_{Frequency}"
+}
