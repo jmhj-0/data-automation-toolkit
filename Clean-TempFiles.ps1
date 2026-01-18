@@ -9,9 +9,6 @@
 
 . "$PSScriptRoot\Common.ps1"
 
-[CmdletBinding()]
-param()
-
 try {
     Write-Log -Message "Starting temporary files cleanup" -Level Information
 

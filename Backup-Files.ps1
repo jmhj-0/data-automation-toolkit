@@ -9,16 +9,23 @@
     The destination backup directory.
 .EXAMPLE
     .\Backup-Files.ps1 -SourcePaths @("C:\Documents", "C:\Pictures") -DestinationPath "D:\Backup"
-#>
+#
+
+. "$PSScriptRoot\Common.ps1">
 
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory = $true)]
+    [Parameter(Mandatory = $false)]
     [string[]]$SourcePaths,
 
     [Parameter(Mandatory = $true)]
     [string]$DestinationPath
 )
+
+$config = Get-Config
+if (-not $SourcePaths) {
+    $SourcePaths = $config.'Backup-Files'.BackupPaths
+}
 
 try {
     if (-not (Test-Path $DestinationPath)) {

@@ -12,6 +12,8 @@ Add-Type -AssemblyName System.Drawing
 
 . ".\Common.ps1"
 
+$config = Get-Config
+
 function Run-Script {
     param([string]$ScriptName)
 
@@ -67,14 +69,14 @@ function Show-OutputDialog {
     $saveButton.Location = New-Object System.Drawing.Point(200, 320)
     $saveButton.Add_Click({
         $timestamp = Get-Date -Format "yyyy-MM-dd_HH-mm-ss"
-        $fileName = $script:OutputDialogConfig.OutputFileFormat -replace "{ScriptName}", $script:OutputDialogScriptName -replace "{DateTime}", $timestamp
-        $outputsDir = Join-Path $PSScriptRoot $script:OutputDialogConfig.OutputFolder
+        $fileName = $script:OutputDialogConfig.Global.OutputFileFormat -replace "{ScriptName}", $script:OutputDialogScriptName -replace "{DateTime}", $timestamp
+        $outputsDir = Join-Path $PSScriptRoot $script:OutputDialogConfig.Global.OutputFolder
         if (-not (Test-Path $outputsDir)) {
             New-Item -ItemType Directory -Path $outputsDir | Out-Null
         }
         $filePath = Join-Path $outputsDir $fileName
         $script:OutputDialogOutputText | Out-File -FilePath $filePath -Encoding UTF8
-        [System.Windows.Forms.MessageBox]::Show("Output saved to $($script:OutputDialogConfig.OutputFolder)\$fileName", "Saved", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Information)
+        [System.Windows.Forms.MessageBox]::Show("Output saved to $($script:OutputDialogConfig.Global.OutputFolder)\$fileName", "Saved", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Information)
     })
     $outputForm.Controls.Add($saveButton)
 
@@ -115,26 +117,7 @@ $listBox.Location = New-Object System.Drawing.Point(10, 40)
 $listBox.Size = New-Object System.Drawing.Size(300, 350)
 
 # Add script names to the list
-$scripts = @(
-    "Get-SystemInfo",
-    "Clean-TempFiles",
-    "Check-WindowsUpdates",
-    "Test-NetworkPing",
-    "Get-RunningProcesses",
-    "Monitor-DiskUsage",
-    "Scan-SystemForMalware",
-    "Backup-UserData",
-    "Get-NetworkInfo",
-    "Manage-StartupPrograms",
-    "Create-SystemRestorePoint",
-    "Get-InstalledSoftware",
-    "Optimize-WindowsPerformance",
-    "Set-OutlookFont",
-    "Create-OutlookFontTask",
-    "Export-ProcessesToCSV",
-    "Export-SystemLogsToCSV",
-    "Analyze-CSVData"
-)
+$scripts = $config.Global.Scripts
 
 foreach ($script in $scripts) {
     $listBox.Items.Add($script)
@@ -227,7 +210,7 @@ $scheduleButton.Add_Click({
             $date = $selectedDateTime.ToString("yyyy-MM-dd")
             $frequency = if ($dailyRadio.Checked) { "Daily" } elseif ($weeklyRadio.Checked) { "Weekly" } else { "Once" }
             $trigger = if ($dailyRadio.Checked) { "-Daily" } elseif ($weeklyRadio.Checked) { "-Weekly" } else { "-Once -Date `"$date`"" }
-            $taskName = $config.TaskNameTemplate -replace "{ScriptName}", $scriptName -replace "{Frequency}", $frequency
+            $taskName = $config.'Schedule-Tasks'.TaskNameTemplate -replace "{ScriptName}", $scriptName -replace "{Frequency}", $frequency
             $argList = "Schedule-Tasks -TaskName `"$taskName`" -ScriptName `"$scriptName`" -Time `"$time`" $trigger"
             Run-Script -ScriptName $argList
             $scheduleForm.Close()

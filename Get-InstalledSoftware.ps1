@@ -8,10 +8,11 @@
     Lists all installed software.
 #>
 
-[CmdletBinding()]
-param()
+. ".\Common.ps1"
 
 try {
+    Write-Log -Message "Retrieving installed software" -Level Information
+
     $installedSoftware = @()
 
     # Get from HKLM
@@ -42,12 +43,18 @@ try {
         }
     }
 
+    Write-Log -Message "Found $($installedSoftware.Count) installed software entries" -Level Information
+
     if ($installedSoftware.Count -gt 0) {
         Write-Information "Installed Software:" -InformationAction Continue
         $installedSoftware | Sort-Object Name | Format-Table -AutoSize
     } else {
+        Write-Log -Message "No installed software found" -Level Information
         Write-Information "No installed software found." -InformationAction Continue
     }
+
+    Write-Log -Message "Installed software retrieval completed" -Level Information
 } catch {
+    Write-Log -Message "An error occurred while retrieving installed software: $_" -Level Error
     Write-Error "An error occurred while retrieving installed software: $_"
 }

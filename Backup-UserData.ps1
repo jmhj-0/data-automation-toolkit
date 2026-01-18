@@ -15,9 +15,11 @@
     Backs up Documents and Pictures to D:\Backups with timestamp.
 #>
 
+. ".\Common.ps1"
+
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory = $true)]
+    [Parameter(Mandatory = $false)]
     [string[]]$SourcePaths,
 
     [Parameter(Mandatory = $true)]
@@ -26,6 +28,11 @@ param(
     [Parameter(Mandatory = $false)]
     [bool]$IncludeSubdirs = $true
 )
+
+$config = Get-Config
+if (-not $SourcePaths) {
+    $SourcePaths = $config.'Backup-UserData'.BackupPaths
+}
 
 try {
     # Create timestamped backup folder

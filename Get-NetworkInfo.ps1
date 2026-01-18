@@ -9,18 +9,23 @@
     Displays network information for all adapters.
 #>
 
-[CmdletBinding()]
-param()
+. ".\Common.ps1"
 
 try {
+    Write-Log -Message "Retrieving network information" -Level Information
+
     $adapters = Get-NetAdapter | Where-Object { $_.Status -eq "Up" }
 
     if ($adapters.Count -eq 0) {
+        Write-Log -Message "No active network adapters found" -Level Information
         Write-Information "No active network adapters found." -InformationAction Continue
         return
     }
 
+    Write-Log -Message "Found $($adapters.Count) active network adapters" -Level Information
+
     foreach ($adapter in $adapters) {
+        Write-Log -Message "Adapter: $($adapter.Name) - Status: $($adapter.Status)" -Level Information
         Write-Information "Adapter: $($adapter.Name) ($($adapter.InterfaceDescription))" -InformationAction Continue
         Write-Information "Status: $($adapter.Status)" -InformationAction Continue
         Write-Information "MAC Address: $($adapter.MacAddress)" -InformationAction Continue
@@ -42,6 +47,9 @@ try {
 
         Write-Information "" -InformationAction Continue
     }
+
+    Write-Log -Message "Network information retrieval completed" -Level Information
 } catch {
+    Write-Log -Message "An error occurred while retrieving network information: $_" -Level Error
     Write-Error "An error occurred while retrieving network information: $_"
 }

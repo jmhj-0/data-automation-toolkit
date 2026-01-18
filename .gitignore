@@ -1,1 +1,8 @@
 plan.md
+
+# Generated folders
+Logs/
+Outputs/
+
+# Generated files
+*.csv

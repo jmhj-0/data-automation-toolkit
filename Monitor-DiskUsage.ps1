@@ -16,7 +16,7 @@
     Checks C and D drives with 5 GB threshold.
 #>
 
-. "$PSScriptRoot\Common.ps1"
+. ".\Common.ps1"
 
 [CmdletBinding()]
 param(
@@ -30,7 +30,7 @@ param(
 
 $config = Get-Config
 if (-not $ThresholdGB) {
-    $ThresholdGB = $config.DiskThresholdGB
+    $ThresholdGB = $config.'Monitor-DiskUsage'.DiskThresholdGB
 }
 
 try {
@@ -66,5 +66,6 @@ try {
         }
     }
 } catch {
+    Write-Log -Message "An error occurred while monitoring disk usage: $_" -Level Error
     Write-Error "An error occurred while monitoring disk usage: $_"
 }

@@ -31,7 +31,7 @@ Describe "Automation Toolkit Tests" {
 
         It "Should have default values" {
             $config = Get-Config
-            $config.DiskThresholdGB | Should -Be 10
+            $config.'Monitor-DiskUsage'.DiskThresholdGB | Should -Be 10
         }
     }
 }

@@ -1,20 +1,79 @@
 {
-  "DiskThresholdGB": 10,
-  "BackupPaths": [
-    "C:\\Users\\$env:USERNAME\\Documents",
-    "C:\\Users\\$env:USERNAME\\Pictures"
-  ],
-  "LogLevel": "Information",
-  "ScanType": "Quick",
-  "OfficeVersion": "16.0",
-  "DelayMinutes": 10,
-  "TaskName": "SetOutlookFontOnLogon",
-  "FontName": "Arial",
-  "FontSize": 12,
-  "FontColor": 0,
-  "PingTarget": "8.8.8.8",
-  "PingCount": 4,
-  "OutputFolder": "Outputs",
-  "OutputFileFormat": "{ScriptName}_{DateTime}.txt",
-  "TaskNameTemplate": "{ScriptName}_{Frequency}"
+  "Global": {
+    "LogLevel": "Information",
+    "OutputFolder": "Outputs",
+    "OutputFileFormat": "{ScriptName}_{DateTime}.txt",
+    "LogDirectory": "Logs",
+    "LogFileName": "AutomationToolkit.log",
+    "LogDateFormat": "yyyy-MM-dd HH:mm:ss",
+    "DefaultBackupDestination": "C:\\Backups",
+    "Scripts": [
+      "Get-SystemInfo",
+      "Clean-TempFiles",
+      "Check-WindowsUpdates",
+      "Test-NetworkPing",
+      "Get-RunningProcesses",
+      "Monitor-DiskUsage",
+      "Scan-SystemForMalware",
+      "Backup-UserData",
+      "Get-NetworkInfo",
+      "Manage-StartupPrograms",
+      "Create-SystemRestorePoint",
+      "Get-InstalledSoftware",
+      "Optimize-WindowsPerformance",
+      "Set-OutlookFont",
+      "Create-OutlookFontTask",
+      "Export-ProcessesToCSV",
+      "Export-SystemLogsToCSV",
+      "Analyze-CSVData"
+    ]
+  },
+  "Analyze-CSVData": {},
+  "Backup-Files": {
+    "BackupPaths": [
+      "C:\\Users\\$env:USERNAME\\Documents",
+      "C:\\Users\\$env:USERNAME\\Pictures"
+    ]
+  },
+  "Backup-UserData": {
+    "BackupPaths": [
+      "C:\\Users\\$env:USERNAME\\Documents",
+      "C:\\Users\\$env:USERNAME\\Pictures"
+    ]
+  },
+  "Check-WindowsUpdates": {},
+  "Clean-TempFiles": {},
+  "Create-OutlookFontTask": {
+    "TaskName": "SetOutlookFontOnLogon",
+    "OfficeVersion": "16.0",
+    "DelayMinutes": 10
+  },
+  "Create-SystemRestorePoint": {},
+  "Export-ProcessesToCSV": {},
+  "Export-SystemLogsToCSV": {},
+  "Get-InstalledSoftware": {},
+  "Get-NetworkInfo": {},
+  "Get-RunningProcesses": {},
+  "Get-SystemInfo": {},
+  "Manage-StartupPrograms": {},
+  "Monitor-DiskUsage": {
+    "DiskThresholdGB": 10
+  },
+  "Optimize-WindowsPerformance": {},
+  "Scan-SystemForMalware": {
+    "ScanType": "Quick"
+  },
+  "Schedule-Tasks": {
+    "TaskNameTemplate": "{ScriptName}_{Frequency}",
+    "DelayMinutes": 10
+  },
+  "Set-OutlookFont": {
+    "FontName": "Arial",
+    "FontSize": 12,
+    "FontColor": 0
+  },
+  "Test-NetworkPing": {
+    "PingTarget": "8.8.8.8",
+    "PingCount": 4
+  }
 }

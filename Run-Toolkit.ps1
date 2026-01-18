@@ -42,7 +42,7 @@ do {
         5 { & "$PSScriptRoot\Get-RunningProcesses.ps1" }
         6 { & "$PSScriptRoot\Monitor-DiskUsage.ps1" }
         7 { & "$PSScriptRoot\Scan-SystemForMalware.ps1" }
-        8 { & "$PSScriptRoot\Backup-UserData.ps1" -SourcePaths (Get-Config).BackupPaths -DestinationPath "C:\Backups" }
+        8 { & "$PSScriptRoot\Backup-UserData.ps1" -SourcePaths (Get-Config).'Backup-UserData'.BackupPaths -DestinationPath (Get-Config).Global.DefaultBackupDestination }
         9 { & "$PSScriptRoot\Get-NetworkInfo.ps1" }
         10 { & "$PSScriptRoot\Manage-StartupPrograms.ps1" -Action List }
         11 { & "$PSScriptRoot\Create-SystemRestorePoint.ps1" }

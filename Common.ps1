@@ -21,13 +21,14 @@ function Write-Log {
         [string]$Level = "Information"
     )
 
-    $logDir = Join-Path $PSScriptRoot "Logs"
+    $config = Get-Config
+    $logDir = Join-Path $PSScriptRoot $config.Global.LogDirectory
     if (-not (Test-Path $logDir)) {
         New-Item -ItemType Directory -Path $logDir | Out-Null
     }
-    $logFile = Join-Path $logDir "AutomationToolkit.log"
+    $logFile = Join-Path $logDir $config.Global.LogFileName
 
-    $timestamp = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
+    $timestamp = Get-Date -Format $config.Global.LogDateFormat
     $logEntry = "[$timestamp] [$Level] $Message"
 
     Add-Content -Path $logFile -Value $logEntry
@@ -48,21 +49,67 @@ function Get-Config {
     if (Test-Path $configPath) {
         Get-Content $configPath | ConvertFrom-Json
     } else {
-        Write-Log -Message "Config file not found at $configPath" -Level Warning
         # Return default config
         @{
-            DiskThresholdGB = 10
-            BackupPaths = @("C:\Users\$env:USERNAME\Documents", "C:\Users\$env:USERNAME\Pictures")
-            LogLevel = "Information"
-            ScanType = "Quick"
-            OfficeVersion = "16.0"
-            DelayMinutes = 10
-            TaskName = "SetOutlookFontOnLogon"
-            FontName = "Arial"
-            FontSize = 12
-            FontColor = 0
-            PingTarget = "8.8.8.8"
-            PingCount = 4
+            Global = @{
+                LogLevel = "Information"
+                OutputFolder = "Outputs"
+                OutputFileFormat = "{ScriptName}_{DateTime}.txt"
+                LogDirectory = "Logs"
+                LogFileName = "AutomationToolkit.log"
+                LogDateFormat = "yyyy-MM-dd HH:mm:ss"
+                DefaultBackupDestination = "C:\Backups"
+                Scripts = @(
+                    "Get-SystemInfo",
+                    "Clean-TempFiles",
+                    "Check-WindowsUpdates",
+                    "Test-NetworkPing",
+                    "Get-RunningProcesses",
+                    "Monitor-DiskUsage",
+                    "Scan-SystemForMalware",
+                    "Backup-UserData",
+                    "Get-NetworkInfo",
+                    "Manage-StartupPrograms",
+                    "Create-SystemRestorePoint",
+                    "Get-InstalledSoftware",
+                    "Optimize-WindowsPerformance",
+                    "Set-OutlookFont",
+                    "Create-OutlookFontTask",
+                    "Export-ProcessesToCSV",
+                    "Export-SystemLogsToCSV",
+                    "Analyze-CSVData"
+                )
+            }
+            'Monitor-DiskUsage' = @{
+                DiskThresholdGB = 10
+            }
+            'Backup-Files' = @{
+                BackupPaths = @("C:\Users\$env:USERNAME\Documents", "C:\Users\$env:USERNAME\Pictures")
+            }
+            'Backup-UserData' = @{
+                BackupPaths = @("C:\Users\$env:USERNAME\Documents", "C:\Users\$env:USERNAME\Pictures")
+            }
+            'Scan-SystemForMalware' = @{
+                ScanType = "Quick"
+            }
+            'Set-OutlookFont' = @{
+                FontName = "Arial"
+                FontSize = 12
+                FontColor = 0
+            }
+            'Create-OutlookFontTask' = @{
+                TaskName = "SetOutlookFontOnLogon"
+                OfficeVersion = "16.0"
+                DelayMinutes = 10
+            }
+            'Test-NetworkPing' = @{
+                PingTarget = "8.8.8.8"
+                PingCount = 4
+            }
+            'Schedule-Tasks' = @{
+                TaskNameTemplate = "{ScriptName}_{Frequency}"
+                DelayMinutes = 10
+            }
         }
     }
 }

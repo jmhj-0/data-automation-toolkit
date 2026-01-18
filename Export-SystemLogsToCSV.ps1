@@ -21,11 +21,15 @@ param(
     [string]$LogName = 'System',
 
     [Parameter(Mandatory = $false)]
-    [string]$OutputPath = (Join-Path $PSScriptRoot "SystemLogs.csv"),
+    [string]$OutputPath,
 
     [Parameter(Mandatory = $false)]
     [int]$MaxEvents = 1000
 )
+
+if (-not $OutputPath) {
+    $OutputPath = Join-Path $PSScriptRoot "SystemLogs.csv"
+}
 
 try {
     Write-Log -Message "Starting system logs export to CSV for log: $LogName" -Level Information
