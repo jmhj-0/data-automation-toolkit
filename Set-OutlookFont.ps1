@@ -37,56 +37,7 @@ param(
     [int]$FontColor,
 
     [Parameter(Mandatory = $false)]
-    [ValidatePattern('^\d+\.\d+
-    [string]$OfficeVersion
-)
-
-$config = Get-Config
-if (-not $FontName) {
-    $FontName = $config.'Set-OutlookFont'.FontName
-}
-if (-not $FontSize) {
-    $FontSize = $config.'Set-OutlookFont'.FontSize
-}
-if (-not $FontColor) {
-    $FontColor = $config.'Set-OutlookFont'.FontColor
-}
-if (-not $OfficeVersion) {
-    $OfficeVersion = $config.'Create-OutlookFontTask'.OfficeVersion
-}
-
-try {
-    Write-Log -Message "Setting Outlook font - Name: $FontName, Size: $FontSize, Color: $FontColor, Version: $OfficeVersion" -Level Information
-
-    $regPath = "HKCU:\Software\Microsoft\Office\$OfficeVersion\Outlook\Options\Mail"
-
-    Write-Verbose "Using registry path: $regPath"
-
-    # Ensure the registry path exists
-    if (-not (Test-Path $regPath)) {
-        Write-Verbose "Creating registry path: $regPath"
-        New-Item -Path $regPath -Force | Out-Null
-    }
-
-    # Set font for plain text emails
-    Write-Verbose "Setting plain text font properties"
-    Set-ItemProperty -Path $regPath -Name "ComposeFontName" -Value $FontName -Type String -Force
-    Set-ItemProperty -Path $regPath -Name "ComposeFontSize" -Value $FontSize -Type DWord -Force
-    Set-ItemProperty -Path $regPath -Name "ComposeFontColor" -Value $FontColor -Type DWord -Force
-
-    # Set font for HTML emails
-    Write-Verbose "Setting HTML font properties"
-    Set-ItemProperty -Path $regPath -Name "ComposeFontHTMLName" -Value $FontName -Type String -Force
-    Set-ItemProperty -Path $regPath -Name "ComposeFontHTMLSize" -Value $FontSize -Type DWord -Force
-    Set-ItemProperty -Path $regPath -Name "ComposeFontHTMLColor" -Value $FontColor -Type DWord -Force
-
-    Write-Log -Message "Outlook font settings updated successfully" -Level Information
-    Write-Information "Outlook font settings updated successfully. Font: $FontName, Size: $FontSize, Color: $FontColor" -InformationAction Continue
-    Write-Information "Note: Restart Outlook if necessary for changes to take effect." -InformationAction Continue
-} catch {
-    Write-Log -Message "An error occurred while setting Outlook font: $_" -Level Error
-    Write-Error "An error occurred while setting Outlook font: $_"
-})]
+    [ValidatePattern('^\d+\.\d+)]
     [string]$OfficeVersion
 )
 
